@@ -49,8 +49,8 @@ class ASTAModel:
             return []
 
         trails: list[Trail] = []
-        for line in lines:
-            x1, y1, x2, y2 = line[0]
+        # opencv 4.x returns (N, 1, 4) and opencv 5.x returns (N, 4)
+        for x1, y1, x2, y2 in np.asarray(lines).reshape(-1, 4):
             length = float(np.hypot(x2 - x1, y2 - y1))
             conf = min(0.99, max(self.threshold, length / (min(gray.shape[:2]) + 1.0)))
             trails.append(
