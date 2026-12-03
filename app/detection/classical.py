@@ -27,8 +27,8 @@ def classical_detect(img: np.ndarray, threshold: float) -> list[Trail]:
 
     trails: list[Trail] = []
     min_len = max(20.0, min(img.shape[:2]) * 0.12)
-    for ln in lines:
-        x1, y1, x2, y2 = ln[0]
+    # opencv 4.x returns (N, 1, 4) and opencv 5.x returns (N, 4)
+    for x1, y1, x2, y2 in np.asarray(lines).reshape(-1, 4):
         length = float(np.hypot(x2 - x1, y2 - y1))
         if length < min_len:
             # short segments are usually noise
